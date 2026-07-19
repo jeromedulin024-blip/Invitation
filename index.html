@@ -1,0 +1,2565 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Callie's Birthday Invitation</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Fredoka',sans-serif;
+}
+
+body{
+    background:linear-gradient(135deg,#ffdb6e,#ff4a4a);
+    min-height:100vh;
+    overflow-x:hidden;
+}
+
+/* ======================================
+   EMAIL PAGE
+====================================== */
+
+#emailPage{
+    position:absolute;
+    inset:0;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    transition:.8s;
+    z-index:20;
+}
+
+.email{
+    width:700px;
+    background:#fff;
+    border-radius:18px;
+    overflow:hidden;
+    box-shadow:0 25px 60px rgba(0,0,0,.35);
+}
+
+.emailHeader{
+    background:#d60000;
+    color:#fff;
+    padding:20px;
+    font-size:28px;
+    font-weight:700;
+}
+
+.emailBody{
+    padding:40px;
+}
+
+.row{
+    margin-bottom:15px;
+    font-size:20px;
+}
+
+.message{
+    margin-top:25px;
+    font-size:22px;
+    line-height:1.8;
+    color:#444;
+}
+
+.openBtn{
+    margin-top:40px;
+    padding:18px 50px;
+    border:none;
+    border-radius:50px;
+    background:#ffcc00;
+    font-size:24px;
+    font-weight:bold;
+    cursor:pointer;
+    transition:.3s;
+}
+
+.openBtn:hover{
+    transform:scale(1.05);
+    background:#ffd93c;
+}
+
+/* ======================================
+   ENVELOPE PAGE
+====================================== */
+
+#envelopePage{
+    position:absolute;
+    inset:0;
+    display:none;
+    justify-content:center;
+    align-items:flex-end;
+    padding-bottom:30px;
+    background:linear-gradient(#ffdb85,#ff6666);
+    overflow:hidden;
+    z-index:20;
+
+    transition:transform .8s ease;
+    transform-origin:center bottom;
+}
+
+.envelope{
+    position:relative;
+    animation:envelopeFloat 4s ease-in-out infinite;
+    width:560px;
+    height:340px;
+    cursor:pointer;
+    border-radius:16px;
+    filter:drop-shadow(0 25px 45px rgba(0,0,0,.35));
+	z-index:15;
+}
+
+
+#envelopePage.zoomScene{
+    transform:scale(1.08);
+}
+
+
+@keyframes envelopeFloat{
+
+0%,100%{
+
+transform:translateY(0);
+
+}
+
+50%{
+
+transform:translateY(-10px);
+
+}
+
+}
+
+
+.back{
+    position:absolute;
+    inset:0;
+    background:#d61d1d;
+    border-radius:16px;
+    z-index:1;
+}
+
+.leftFold{
+    position:absolute;
+    left:0;
+    bottom:0;
+    width:50%;
+    height:220px;
+    background:#c81414;
+    clip-path:polygon(0 0,100% 50%,0 100%);
+    z-index:6;
+}
+
+.rightFold{
+    position:absolute;
+    right:0;
+    bottom:0;
+    width:50%;
+    height:220px;
+    background:#b90f0f;
+    clip-path:polygon(100% 0,0 50%,100% 100%);
+    z-index:6;
+}
+
+.bottomFold{
+    position:absolute;
+    bottom:0;
+    width:100%;
+    height:170px;
+    background:#d11b1b;
+    clip-path:polygon(0 100%,50% 0,100% 100%);
+    z-index:5;
+}
+
+.flap{
+    position:absolute;
+    top:0;
+    left:0;
+    width:100%;
+    height:180px;
+    background:#ef2d2d;
+    clip-path:polygon(0 0,100% 0,50% 100%);
+    transform-origin:top;
+    transition:1s ease;
+    z-index:10;
+}
+
+.label{
+    position:absolute;
+    width:100%;
+    bottom:70px;
+    text-align:center;
+    color:#fff;
+    font-size:30px;
+    font-weight:bold;
+    z-index:7;
+}
+
+/* ======================================
+   LETTER
+====================================== */
+
+#letter{
+    position:absolute;
+    left:50%;
+    bottom:-180px;
+	animation:glow 2s infinite alternate;
+
+    width:min(92vw,520px);
+    height:760px;
+
+    background:#fff;
+    border-radius:25px;
+    overflow:hidden;
+
+    box-shadow:0 25px 60px rgba(0,0,0,.35);
+
+    transform:translateX(-50%) scaleY(.05);
+    transform-origin:bottom center;
+
+    transition:
+        transform 1.2s ease,
+        bottom 1.2s ease;
+
+    opacity:0;
+    z-index:20;
+}
+
+#letter.fullscreen{
+    position:fixed;
+    left:50%;
+    top:50%;
+    transform:translate(-50%,-50%);
+    width:min(95vw,520px);
+    height:min(92vh,760px);
+    overflow:hidden;
+    z-index:999;
+}
+
+/* ======================================
+   INVITATION CARD
+====================================== */
+
+.inviteCard{
+    position:relative;
+    height:100%;
+    text-align:center;
+    padding:12px 20px 20px;
+    background:linear-gradient(
+        180deg,
+        #fffdf8,
+        #fff4d9,
+        #ffeaa7
+    );
+}
+
+.topBanner{
+
+background:linear-gradient(
+90deg,
+#d60000,
+#ff3434,
+#d60000
+);
+
+background-size:300%;
+
+animation:shine 4s linear infinite;
+
+color:white;
+
+padding:18px;
+
+font-size:26px;
+
+font-weight:bold;
+
+border-radius:20px 20px 0 0;
+
+}
+
+
+.heroSection{
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    gap:25px;
+    margin:20px 0 10px;
+}
+
+.bigThree{
+    flex-shrink:0;
+    font-size:150px;
+    font-weight:700;
+    color:#e60012;
+    line-height:1;
+    text-shadow:5px 5px #ffd54f;
+}
+
+.babyPic{
+    width:190px;
+    height:190px;
+    object-fit:cover;
+    border-radius:50%;
+    border:8px solid #fff;
+    outline:5px solid #ffd54f;
+    box-shadow:0 10px 25px rgba(0,0,0,.25);
+}
+
+.inviteCard h1{
+
+font-size:42px;
+color:#d60000;
+margin-top:8px;
+
+animation:bounceName 1.8s infinite;
+
+}
+
+.inviteCard h2{
+    margin-top:8px;
+    font-size:24px;
+    color:#444;
+}
+
+.decorations{
+    margin:8px 0;
+    font-size:24px;
+    letter-spacing:6px;
+}
+
+.message2{
+    margin:10px 20px;
+    padding:0 20px;
+    font-size:18px;
+    line-height:1.4;
+    color:#555;
+}
+
+.details{
+    margin:15px;
+    padding:12px;
+    background:#fff;
+    border-radius:20px;
+    box-shadow:0 8px 20px rgba(0,0,0,.12);
+    font-size:19px;
+    line-height:1.8;
+}
+
+.rsvp{
+    margin:25px;
+    padding:15px;
+    background:#d60000;
+    color:#fff;
+    border-radius:50px;
+    font-size:22px;
+    font-weight:bold;
+}
+
+/* ======================================
+   FLOATING CORNERS
+====================================== */
+
+.corner{
+    position:absolute;
+    font-size:40px;
+    animation:float 3s ease-in-out infinite;
+}
+
+.tl{top:15px;left:15px;}
+.tr{top:15px;right:15px;animation-delay:.5s;}
+.bl{bottom:15px;left:15px;animation-delay:1s;}
+.br{bottom:15px;right:15px;animation-delay:1.5s;}
+
+@keyframes float{
+    0%,100%{
+        transform:translateY(0);
+    }
+    50%{
+        transform:translateY(-10px);
+    }
+}
+
+
+
+.balloons{
+
+position:fixed;
+inset:0;
+
+pointer-events:none;
+
+overflow:hidden;
+
+z-index:2;
+
+}
+
+
+.balloons span{
+position:absolute;
+bottom:-120px;
+font-size:55px;
+animation:balloonFloat linear infinite;
+opacity:.95;
+filter:drop-shadow(0 10px 10px rgba(0,0,0,.25));
+}
+
+.balloons span:nth-child(1){
+
+left:4%;
+animation-duration:17s;
+
+}
+
+.balloons span:nth-child(2){
+
+left:18%;
+animation-duration:21s;
+
+}
+
+.balloons span:nth-child(3){
+
+left:32%;
+animation-duration:16s;
+
+}
+
+.balloons span:nth-child(4){
+
+left:50%;
+animation-duration:22s;
+
+}
+
+.balloons span:nth-child(5){
+
+left:67%;
+animation-duration:18s;
+
+}
+
+.balloons span:nth-child(6){
+
+left:82%;
+animation-duration:20s;
+
+}
+
+.balloons span:nth-child(7){
+
+left:94%;
+animation-duration:24s;
+
+}
+
+@keyframes balloonFloat{
+
+0%{
+
+transform:
+translateY(0)
+translateX(0)
+rotate(0deg);
+
+}
+
+25%{
+
+transform:
+translateY(-30vh)
+translateX(-15px)
+rotate(-6deg);
+
+}
+
+50%{
+
+transform:
+translateY(-60vh)
+translateX(15px)
+rotate(6deg);
+
+}
+
+75%{
+
+transform:
+translateY(-90vh)
+translateX(-10px)
+rotate(-5deg);
+
+}
+
+100%{
+
+transform:
+translateY(-130vh)
+translateX(10px)
+rotate(8deg);
+
+}
+
+}
+
+@keyframes shine{
+
+0%{
+background-position:0%;
+}
+
+100%{
+background-position:300%;
+}
+
+}
+
+
+.balloons span:nth-child(1){left:5%;animation-delay:0s;}
+.balloons span:nth-child(2){left:18%;animation-delay:3s;}
+.balloons span:nth-child(3){left:33%;animation-delay:7s;}
+.balloons span:nth-child(4){left:50%;animation-delay:2s;}
+.balloons span:nth-child(5){left:67%;animation-delay:10s;}
+.balloons span:nth-child(6){left:82%;animation-delay:5s;}
+.balloons span:nth-child(7){left:93%;animation-delay:12s;}
+
+@keyframes balloon{
+
+    from{
+        transform:translateY(0);
+    }
+
+    to{
+        transform:translateY(-130vh) rotate(20deg);
+    }
+
+}
+
+
+.inviteCard::before{
+
+content:"✨ ✨ ✨ ✨ ✨";
+
+position:absolute;
+
+left:0;
+top:10px;
+
+width:100%;
+
+text-align:center;
+
+font-size:18px;
+
+animation:sparkle 2s infinite alternate;
+
+}
+
+@keyframes sparkle{
+
+0%{
+opacity:.3;
+transform:scale(1);
+}
+
+100%{
+opacity:1;
+transform:scale(1.1);
+}
+
+}
+
+
+
+@keyframes bounceName{
+
+0%,100%{
+transform:translateY(0);
+}
+
+50%{
+transform:translateY(-6px);
+}
+
+}
+
+
+
+#confetti{
+
+position:fixed;
+
+left:0;
+top:0;
+
+width:100%;
+height:100%;
+
+pointer-events:none;
+
+overflow:hidden;
+
+z-index:99999;
+
+}
+
+.confetti{
+
+position:absolute;
+
+width:12px;
+height:12px;
+
+animation:fall 3s linear forwards;
+
+}
+
+@keyframes fall{
+
+0%{
+
+transform:translateY(-50px) rotate(0);
+
+opacity:1;
+
+}
+
+100%{
+
+transform:translateY(110vh) rotate(720deg);
+
+opacity:0;
+
+}
+
+}
+
+
+.envelope.shake{
+
+animation:shake .45s;
+
+}
+
+@keyframes shake{
+
+0%{
+
+transform:rotate(0deg);
+
+}
+
+10%{
+
+transform:rotate(-3deg);
+
+}
+
+20%{
+
+transform:rotate(3deg);
+
+}
+
+30%{
+
+transform:rotate(-3deg);
+
+}
+
+40%{
+
+transform:rotate(3deg);
+
+}
+
+50%{
+
+transform:rotate(-2deg);
+
+}
+
+60%{
+
+transform:rotate(2deg);
+
+}
+
+70%{
+
+transform:rotate(-1deg);
+
+}
+
+80%{
+
+transform:rotate(1deg);
+
+}
+
+100%{
+
+transform:rotate(0deg);
+
+}
+
+}
+
+
+@keyframes glow{
+
+from{
+
+box-shadow:0 0 20px rgba(255,255,255,.4);
+
+}
+
+to{
+
+box-shadow:
+0 0 35px #fff,
+0 0 60px #ffd54f;
+
+}
+
+}
+
+
+
+
+#mainBabyPhoto {
+    position: relative;
+    z-index: 100;
+    cursor: pointer;
+    pointer-events: auto;
+}
+
+
+
+/* =====================================================
+   MOBILE RESPONSIVE
+===================================================== */
+
+@media (max-width:768px){
+
+body{
+    overflow:auto;
+}
+
+/* ===========================
+   EMAIL
+=========================== */
+
+.email{
+    width:95%;
+    margin:20px auto;
+}
+
+.emailHeader{
+    font-size:22px;
+    padding:16px;
+}
+
+.emailBody{
+    padding:22px;
+}
+
+.row{
+    font-size:16px;
+}
+
+.message{
+    font-size:18px;
+    line-height:1.6;
+}
+
+.openBtn{
+    width:100%;
+    padding:15px;
+    font-size:20px;
+}
+
+/* ===========================
+   ENVELOPE PAGE
+=========================== */
+
+#envelopePage{
+    padding-bottom:10px;
+}
+
+.envelope{
+    width:min(92vw,420px);
+    height:255px;
+}
+
+/* Envelope folds */
+
+.leftFold,
+.rightFold{
+    height:165px;
+}
+
+.bottomFold{
+    height:125px;
+}
+
+.flap{
+    height:140px;
+}
+
+.label{
+    font-size:24px;
+    bottom:48px;
+}
+
+/* ===========================
+   LETTER
+=========================== */
+
+
+.mapButton a{
+
+    font-size:12px;
+
+    padding:7px 14px;
+
+}
+
+#letter{
+
+    left:50%;
+
+    width:min(94vw,390px);
+
+    height:88vh;
+
+    bottom:-170px;
+
+    border-radius:20px;
+
+}
+
+/* ===========================
+   INVITATION
+=========================== */
+
+.inviteCard{
+
+    padding:10px 14px 18px;
+
+}
+
+.topBanner{
+    font-size:20px;
+    padding:16px;
+    border-radius:16px 16px 0 0;
+    font-weight:bold;
+    letter-spacing:2px;
+    text-shadow: 0 2px 6px rgba(0,0,0,.3);
+    background:linear-gradient(
+        90deg,
+        #d60000,
+        #ff3434,
+        #d60000
+    );
+    background-size:300%;
+    animation:shine 4s linear infinite;
+    color:#fff;
+}
+
+.heroSection{
+
+    gap:10px;
+
+    margin:10px 0;
+
+}
+
+.bigThree{
+
+    font-size:72px;
+
+    text-shadow:3px 3px #ffd54f;
+
+}
+
+.babyPic{
+
+    width:105px;
+
+    height:105px;
+
+    border:5px solid white;
+
+    outline:3px solid #ffd54f;
+
+}
+
+.inviteCard h1{
+
+    font-size:28px;
+
+    margin-top:4px;
+
+}
+
+.inviteCard h2{
+
+    font-size:18px;
+
+    margin-top:2px;
+
+}
+
+.decorations{
+
+    font-size:18px;
+
+    margin:6px 0;
+
+    letter-spacing:2px;
+
+}
+
+.message2{
+
+    font-size:15px;
+
+    line-height:1.35;
+
+    margin:8px 0;
+
+    padding:0 5px;
+
+}
+
+.details{
+
+    margin:10px 0;
+
+    padding:10px;
+
+    font-size:15px;
+
+    line-height:1.6;
+
+    border-radius:16px;
+
+}
+
+.rsvp{
+
+    margin-top:12px;
+
+    padding:10px;
+
+    font-size:17px;
+
+}
+
+.corner{
+
+    font-size:26px;
+
+}
+
+}
+
+
+
+/* =====================================
+   LOADING SCREEN
+===================================== */
+
+#loadingScreen{
+
+position:fixed;
+
+left:0;
+top:0;
+
+width:100%;
+height:100%;
+
+display:flex;
+
+justify-content:center;
+align-items:center;
+
+background:
+linear-gradient(135deg,#ffcc33,#ff5757);
+
+z-index:999999;
+
+transition:1s;
+
+}
+
+.loadingContent{
+
+width:min(90%,450px);
+
+text-align:center;
+
+}
+
+.loadingEmoji{
+
+font-size:70px;
+
+animation:bounceEmoji 1.5s infinite;
+
+}
+
+.loadingContent h1{
+
+margin:25px 0;
+
+color:white;
+
+font-size:32px;
+
+}
+
+.loadingBar{
+
+height:22px;
+
+background:white;
+
+border-radius:30px;
+
+overflow:hidden;
+
+box-shadow:0 10px 20px rgba(0,0,0,.25);
+
+}
+
+#loadingProgress{
+
+width:0%;
+
+height:100%;
+
+background:
+linear-gradient(90deg,#ffea00,#ff9800);
+
+transition:.2s;
+
+}
+
+#loadingPercent{
+
+margin-top:18px;
+
+font-size:34px;
+
+font-weight:bold;
+
+color:white;
+
+}
+
+@keyframes bounceEmoji{
+
+0%,100%{
+
+transform:translateY(0);
+
+}
+
+50%{
+
+transform:translateY(-15px);
+
+}
+
+}
+
+@media(max-width:768px){
+
+
+
+#countdown{
+
+    font-size:12px;
+
+    padding:6px 8px;
+
+    margin-top:10px;
+
+    border-radius:10px;
+
+    line-height:1.3;
+
+}
+
+.photoWrapper{
+
+width:105px;
+height:105px;
+
+}
+
+.halo{
+
+width:130px;
+height:130px;
+
+}
+
+.sparkle{
+
+font-size:16px;
+
+}
+
+.loadingEmoji{
+
+font-size:45px;
+
+}
+
+.loadingContent h1{
+
+font-size:22px;
+
+}
+
+.loadingBar{
+
+height:16px;
+
+}
+
+#loadingPercent{
+
+font-size:26px;
+
+}
+
+}
+
+
+/*=========================================
+PREMIUM SKY
+=========================================*/
+
+#skyBackground{
+
+position:fixed;
+
+left:0;
+top:0;
+
+width:100%;
+height:100%;
+
+overflow:hidden;
+
+pointer-events:none;
+
+z-index:1;
+
+}
+
+/*=====================
+SUN
+=====================*/
+
+.sunGlow{
+
+position:absolute;
+
+left:50%;
+top:45%;
+
+width:450px;
+height:450px;
+
+transform:translate(-50%,-50%);
+
+border-radius:50%;
+
+background:
+
+radial-gradient(
+
+circle,
+
+rgba(255,255,180,.45),
+
+rgba(255,255,180,.15),
+
+transparent
+
+);
+
+animation:sunRotate 40s linear infinite;
+
+}
+
+@keyframes sunRotate{
+
+from{
+
+transform:
+translate(-50%,-50%)
+rotate(0deg);
+
+}
+
+to{
+
+transform:
+translate(-50%,-50%)
+rotate(360deg);
+
+}
+
+}
+
+/*=====================
+CLOUDS
+=====================*/
+
+.cloud{
+
+position:absolute;
+
+width:240px;
+height:70px;
+
+background:white;
+
+border-radius:100px;
+
+opacity:.22;
+
+filter:blur(1px);
+
+}
+
+.cloud::before{
+
+content:"";
+
+position:absolute;
+
+width:90px;
+height:90px;
+
+background:white;
+
+left:35px;
+
+top:-30px;
+
+border-radius:50%;
+
+}
+
+.cloud::after{
+
+content:"";
+
+position:absolute;
+
+width:110px;
+height:110px;
+
+background:white;
+
+right:30px;
+
+top:-45px;
+
+border-radius:50%;
+
+}
+
+.cloud1{
+
+top:8%;
+
+animation:cloudMove1 60s linear infinite;
+
+}
+
+.cloud2{
+
+top:22%;
+
+animation:cloudMove2 90s linear infinite;
+
+}
+
+.cloud3{
+
+top:40%;
+
+animation:cloudMove3 75s linear infinite;
+
+}
+
+@keyframes cloudMove1{
+
+from{
+
+left:-300px;
+
+}
+
+to{
+
+left:110%;
+
+}
+
+}
+
+@keyframes cloudMove2{
+
+from{
+
+left:110%;
+
+}
+
+to{
+
+left:-300px;
+
+}
+
+}
+
+@keyframes cloudMove3{
+
+from{
+
+left:-250px;
+
+}
+
+to{
+
+left:110%;
+
+}
+
+}
+
+/*=====================
+STARS
+=====================*/
+
+.stars span{
+
+position:absolute;
+
+width:5px;
+height:5px;
+
+background:white;
+
+border-radius:50%;
+
+animation:twinkle 2s infinite alternate;
+
+}
+
+.stars span:nth-child(1){left:10%;top:12%;}
+.stars span:nth-child(2){left:22%;top:6%;}
+.stars span:nth-child(3){left:40%;top:18%;}
+.stars span:nth-child(4){left:58%;top:8%;}
+.stars span:nth-child(5){left:70%;top:20%;}
+.stars span:nth-child(6){left:82%;top:10%;}
+.stars span:nth-child(7){left:90%;top:18%;}
+.stars span:nth-child(8){left:52%;top:28%;}
+
+@keyframes twinkle{
+
+from{
+
+opacity:.2;
+transform:scale(.6);
+
+}
+
+to{
+
+opacity:1;
+transform:scale(1.5);
+
+}
+
+}
+
+
+
+
+.fireFlash{
+
+animation:flash .8s;
+
+}
+
+@keyframes flash{
+
+0%{
+
+filter:brightness(1);
+
+}
+
+50%{
+
+filter:brightness(1.4);
+
+}
+
+100%{
+
+filter:brightness(1);
+
+}
+
+}
+
+
+
+
+
+/*==============================
+PHOTO EFFECTS
+==============================*/
+
+.photoWrapper{
+
+position:relative;
+
+width:190px;
+height:190px;
+
+display:flex;
+
+justify-content:center;
+align-items:center;
+
+}
+
+.halo{
+
+position:absolute;
+
+
+width:220px;
+height:220px;
+
+pointer-events:none;
+
+
+border-radius:50%;
+
+background:
+
+conic-gradient(
+
+#ffd700,
+transparent,
+#fff7a8,
+transparent,
+#ffd700
+
+);
+
+animation:haloRotate 8s linear infinite;
+
+opacity:.55;
+
+filter:blur(2px);
+
+}
+
+@keyframes haloRotate{
+
+from{
+
+transform:rotate(0deg);
+
+}
+
+to{
+
+transform:rotate(360deg);
+
+}
+
+}
+
+.babyPic{
+
+position:relative;
+
+z-index:5;
+
+animation:heartbeat 2.5s infinite;
+
+}
+
+@keyframes heartbeat{
+
+0%,100%{
+
+transform:scale(1);
+
+}
+
+20%{
+
+transform:scale(1.06);
+
+}
+
+40%{
+
+transform:scale(.98);
+
+}
+
+60%{
+
+transform:scale(1.08);
+
+}
+
+80%{
+
+transform:scale(1);
+
+}
+
+}
+
+
+
+.sparkle{
+
+position:absolute;
+
+font-size:24px;
+
+animation:sparkOrbit 5s linear infinite;
+
+z-index:8;
+
+pointer-events:none;
+
+}
+
+
+.sparkle1{
+
+top:-10px;
+left:50%;
+
+animation-delay:0s;
+
+}
+
+.sparkle2{
+
+top:50%;
+right:-15px;
+
+animation-delay:1.2s;
+
+}
+
+.sparkle3{
+
+bottom:-10px;
+left:50%;
+
+animation-delay:2.4s;
+
+}
+
+.sparkle4{
+
+top:50%;
+left:-15px;
+
+animation-delay:3.6s;
+
+}
+
+@keyframes sparkOrbit{
+
+0%{
+
+transform:scale(.6);
+
+opacity:.3;
+
+}
+
+50%{
+
+transform:scale(1.4);
+
+opacity:1;
+
+}
+
+100%{
+
+transform:scale(.6);
+
+opacity:.3;
+
+}
+
+}
+
+
+#fireworks{
+
+position:fixed;
+
+left:0;
+top:0;
+
+width:100%;
+height:100%;
+
+pointer-events:none;
+
+overflow:hidden;
+
+z-index:99998;
+
+}
+
+.firework{
+
+position:absolute;
+
+width:8px;
+height:8px;
+
+border-radius:50%;
+
+animation:explode 1.5s forwards;
+
+}
+
+@keyframes explode{
+
+0%{
+
+transform:scale(.2);
+
+opacity:1;
+
+}
+
+100%{
+
+transform:translate(var(--x),var(--y)) scale(1.5);
+
+opacity:0;
+
+}
+
+}
+
+
+
+#countdown{
+
+    margin-top:12px;
+
+    padding:8px 10px;
+
+    background:#fff6d5;
+
+    border-radius:12px;
+
+    font-size:15px;
+
+    font-weight:600;
+
+    color:#d60000;
+
+    box-shadow:0 4px 10px rgba(0,0,0,.12);
+
+    line-height:1.4;
+
+    animation:pulseCountdown 2s infinite;
+
+}
+
+
+@keyframes pulseCountdown{
+
+0%,100%{
+
+transform:scale(1);
+
+}
+
+50%{
+
+transform:scale(1.03);
+
+}
+
+}
+
+
+
+
+.mapButton{
+
+    margin-top:10px;
+
+}
+
+.mapButton a{
+
+    display:inline-block;
+
+    padding:8px 16px;
+
+    background:#e60012;
+
+    color:white;
+
+    text-decoration:none;
+
+    border-radius:25px;
+
+    font-size:14px;
+
+    font-weight:bold;
+
+    transition:.3s;
+
+}
+
+.mapButton a:hover{
+
+    transform:scale(1.05);
+
+    background:#ff2f2f;
+
+}
+
+
+
+/*==========================
+PHOTO GALLERY
+==========================*/
+
+#mainBabyPhoto{
+    position:relative;
+    z-index:100;
+}
+
+
+
+#photoGallery{
+    display:none;
+    position:fixed;
+    inset:0;
+    justify-content:center;
+    align-items:center;
+    background:rgba(0,0,0,.9);
+    z-index:99999;
+}
+
+.galleryContent{
+
+width:min(90%,700px);
+
+}
+
+#galleryImage{
+
+width:100%;
+max-height:75vh;
+
+object-fit:contain;
+
+background:white;
+
+padding:8px;
+
+border-radius:20px;
+
+}
+
+.galleryThumbs{
+
+display:flex;
+
+justify-content:center;
+
+gap:10px;
+
+margin-top:15px;
+
+flex-wrap:wrap;
+
+}
+
+.galleryThumbs img{
+
+width:80px;
+height:80px;
+
+object-fit:cover;
+
+border-radius:12px;
+
+cursor:pointer;
+
+border:3px solid white;
+
+transition:.25s;
+
+}
+
+.galleryThumbs img:hover{
+
+transform:scale(1.08);
+
+}
+
+#closeGallery{
+
+position:fixed;
+
+top:20px;
+right:25px;
+
+font-size:50px;
+
+color:white;
+
+cursor:pointer;
+
+z-index:1000000;
+
+}
+
+
+
+
+.heart{
+
+position:fixed;
+
+font-size:30px;
+
+pointer-events:none;
+
+animation:heartUp 2s forwards;
+
+z-index:999999;
+
+}
+
+@keyframes heartUp{
+
+0%{
+
+opacity:1;
+
+transform:translateY(0) scale(.5);
+
+}
+
+100%{
+
+opacity:0;
+
+transform:translateY(-180px) scale(1.5);
+
+}
+
+}
+
+
+
+.fadeIn{
+
+animation:fadeIn .8s ease;
+
+}
+
+@keyframes fadeIn{
+
+from{
+
+opacity:0;
+
+transform:translateY(20px);
+
+}
+
+to{
+
+opacity:1;
+
+transform:translateY(0);
+
+}
+
+}
+
+
+</style>
+
+</head>
+
+<body>
+
+
+<div id="loadingScreen">
+
+    <div class="loadingContent">
+
+        <div class="loadingEmoji">
+            🎈🎂🎁
+        </div>
+
+        <h1>Preparing Callie's Birthday Surprise...</h1>
+
+        <div class="loadingBar">
+
+            <div id="loadingProgress"></div>
+
+        </div>
+
+        <div id="loadingPercent">
+
+            0%
+
+        </div>
+
+    </div>
+
+</div>
+
+
+<div id="skyBackground">
+
+    <div class="sunGlow"></div>
+
+    <div class="cloud cloud1"></div>
+    <div class="cloud cloud2"></div>
+    <div class="cloud cloud3"></div>
+
+    <div class="stars">
+        <span></span>
+        <span></span>
+        <span></span>
+        <span></span>
+        <span></span>
+        <span></span>
+        <span></span>
+        <span></span>
+    </div>
+
+</div>
+
+
+
+<div class="balloons">
+    <span>🎈</span>
+    <span>🎈</span>
+    <span>🎈</span>
+    <span>🎈</span>
+    <span>🎈</span>
+    <span>🎈</span>
+    <span>🎈</span>
+</div>
+
+<div id="emailPage">
+
+<div class="email">
+
+<div class="emailHeader">
+
+📧 Birthday Invitation
+
+</div>
+
+<div class="emailBody">
+
+<div class="row"><b>From:</b> Dulin-Obmerga Family</div>
+
+<div class="row"><b>To:</b> You ❤️</div>
+
+<div class="row"><b>Subject:</b> You're Invited to Callie's Birthday!</div>
+
+<div class="message">
+
+Hello!
+
+<br><br>
+
+Someone very special would love to celebrate her birthday with you.
+
+<br><br>
+
+Click the button below to open your invitation.
+
+</div>
+
+<center>
+
+<button class="openBtn" onclick="showEnvelope()">
+
+OPEN INVITATION
+
+</button>
+
+</center>
+
+</div>
+
+</div>
+
+</div>
+
+
+
+<div id="envelopePage">
+
+<div class="envelope" onclick="openEnvelope()">
+
+    <!-- Back -->
+    <div class="back"></div>
+
+    <!-- Left Fold -->
+    <div class="leftFold"></div>
+
+    <!-- Right Fold -->
+    <div class="rightFold"></div>
+
+    <!-- Bottom Fold -->
+    <div class="bottomFold"></div>
+
+    <!-- Top Flap -->
+    <div class="flap" id="flap"></div>
+
+    <div class="label">
+        💌 OPEN ME
+    </div>
+
+    <div id="letter">
+
+
+<div class="inviteCard">
+
+<div class="corner tl">🎈</div>
+<div class="corner tr">🎉</div>
+<div class="corner bl">🍔</div>
+<div class="corner br">🎁</div>
+
+<div class="topBanner">
+🎪 JOLLIBEE CARNIVAL PARTY 🎪
+</div>
+
+<div class="heroSection">
+
+    <div class="bigThree">
+        3
+    </div>
+
+    <div class="photoWrapper">
+
+        <div class="halo"></div>
+
+        <div class="sparkle sparkle1">✨</div>
+        <div class="sparkle sparkle2">⭐</div>
+        <div class="sparkle sparkle3">✨</div>
+        <div class="sparkle sparkle4">⭐</div>
+
+<img class="babyPic"
+id="mainBabyPhoto"
+style="cursor:pointer"
+        
+        src="https://raw.githubusercontent.com/jeromedulin024-blip/Invitation/main/JheaPic.jpg"
+        alt="Callie">
+
+    </div>
+
+</div>
+
+
+
+
+<h1>
+
+CALLIE
+
+</h1>
+
+<h2>
+
+IS TURNING THREE!
+
+</h2>
+
+<div class="decorations">
+
+🎈 🎁 🍔 🍟 🎂 🎡 🎈
+
+</div>
+
+<div class="message2">
+
+Join us for an afternoon full of
+
+games, laughter, yummy food,
+
+surprises and lots of fun!
+
+</div>
+
+<div class="details">
+
+    ✨ <b>Save the Date</b><br>
+
+    📅 Saturday, August 29, 2026<br>
+
+    🕔 5:00 PM – 7:00 PM<br>
+
+    📍 Jollibee Lucban - Highway
+
+    <div id="countdown">
+        ⏳ Loading Countdown...
+    </div>
+
+    <!-- ADD THIS HERE -->
+    <div class="mapButton">
+
+        <a href="https://maps.google.com/?q=Jollibee+Lucban"
+           target="_blank">
+
+            📍 Open in Google Maps
+
+        </a>
+
+    </div>
+
+</div>
+
+
+</div> <!-- inviteCard -->
+
+</div> <!-- letter -->
+
+</div> <!-- envelope -->
+
+</div> <!-- envelopePage -->
+
+<div id="confetti"></div>
+
+<div id="fireworks"></div>
+
+
+
+<div id="photoGallery">
+
+    <span id="closeGallery">&times;</span>
+
+    <div class="galleryContent">
+
+        <img id="galleryImage"
+             src="https://raw.githubusercontent.com/jeromedulin024-blip/Invitation/main/JheaPic.jpg">
+
+        <div class="galleryThumbs">
+
+            <img src="https://raw.githubusercontent.com/jeromedulin024-blip/Invitation/main/JheaPic.jpg">
+
+            <img src="https://raw.githubusercontent.com/jeromedulin024-blip/Invitation/main/Callie1.jpg">
+
+            <img src="https://raw.githubusercontent.com/jeromedulin024-blip/Invitation/main/Callie2.jpg">
+
+            <img src="https://raw.githubusercontent.com/jeromedulin024-blip/Invitation/main/Callie3.jpg">
+
+        </div>
+
+    </div>
+
+</div>
+
+
+
+
+
+<script>
+
+
+
+window.addEventListener("load", () => {
+
+    let percent = 0;
+
+    const text = document.getElementById("loadingPercent");
+
+    const bar = document.getElementById("loadingProgress");
+
+    const timer = setInterval(() => {
+
+        percent++;
+
+        text.innerHTML = percent + "%";
+
+        bar.style.width = percent + "%";
+
+        if(percent >= 100){
+
+            clearInterval(timer);
+
+            setTimeout(() => {
+
+                const loading = document.getElementById("loadingScreen");
+
+                loading.style.opacity = "0";
+
+                setTimeout(() => {
+
+                    loading.style.display = "none";
+
+                },1000);
+
+            },500);
+
+        }
+
+    },20);
+
+});
+
+
+
+let opened = false;
+
+function showEnvelope(){
+
+    document.getElementById("emailPage").style.opacity = "0";
+
+    setTimeout(() => {
+
+        document.getElementById("emailPage").style.display = "none";
+        document.getElementById("envelopePage").style.display = "flex";
+
+    },700);
+
+}
+
+function openEnvelope(){
+
+     if(navigator.vibrate){
+
+    navigator.vibrate([80,40,80]);
+
+     }
+
+if(opened){
+
+return;
+
+}
+
+opened=true;
+
+document.querySelector(".envelope").style.pointerEvents="none";
+
+    const scene=document.getElementById("envelopePage");
+
+   scene.classList.add("zoomScene");
+
+    const flap = document.getElementById("flap");
+    const letter = document.getElementById("letter");
+    const envelope = document.querySelector(".envelope");
+
+    envelope.classList.add("shake");
+
+    flap.style.transform = "rotateX(180deg)";
+
+    setTimeout(()=>{
+        flap.style.opacity="0";
+    },700);
+
+    // Show letter
+    setTimeout(()=>{
+        letter.style.opacity="1";
+        letter.style.zIndex="20";
+    },450);
+
+    // Move letter upward
+
+
+// Move letter upward
+setTimeout(()=>{
+
+    if(window.innerWidth <=768){
+        letter.style.bottom = "-5px";
+    }else{
+        letter.style.bottom = "15px";
+    }
+
+},500);
+
+
+    // Unroll letter
+    setTimeout(()=>{
+
+        letter.style.transform="translateX(-50%) scaleY(1)";
+
+        setTimeout(()=>{
+
+        createConfetti();
+        createFireworks();
+
+		document.body.classList.add("fireFlash");
+
+                setTimeout(()=>{
+
+                document.body.classList.remove("fireFlash");
+
+},800);
+        },250);
+
+    },800);
+
+}
+
+function createConfetti(){
+
+    const colors=[
+        "#ff0000",
+        "#ffcc00",
+        "#00c853",
+        "#2979ff",
+        "#ff69b4",
+        "#ff9800"
+    ];
+
+    const container=document.getElementById("confetti");
+
+    for(let i=0;i<120;i++){
+
+        const c=document.createElement("div");
+
+        c.className="confetti";
+
+        c.style.left=Math.random()*100+"vw";
+
+        c.style.top="-20px";
+
+        c.style.background=
+            colors[Math.floor(Math.random()*colors.length)];
+
+        c.style.animationDelay=(Math.random()*2)+"s";
+
+        c.style.transform=`rotate(${Math.random()*360}deg)`;
+
+        container.appendChild(c);
+
+        setTimeout(()=>c.remove(),4000);
+
+    }
+
+}
+
+
+function createFireworks(){
+
+const colors=[
+"#ff0000",
+"#ffd700",
+"#00e676",
+"#40c4ff",
+"#ff66cc",
+"#ffffff"
+];
+
+const area=document.getElementById("fireworks");
+
+for(let burst=0;burst<6;burst++){
+
+setTimeout(()=>{
+
+const cx=Math.random()*window.innerWidth;
+const cy=Math.random()*window.innerHeight*0.6;
+
+for(let i=0;i<35;i++){
+
+const p=document.createElement("div");
+
+p.className="firework";
+
+const angle=Math.random()*Math.PI*2;
+const distance=80+Math.random()*120;
+
+p.style.left=cx+"px";
+p.style.top=cy+"px";
+
+p.style.background=
+colors[Math.floor(Math.random()*colors.length)];
+
+p.style.setProperty(
+"--x",
+Math.cos(angle)*distance+"px"
+);
+
+p.style.setProperty(
+"--y",
+Math.sin(angle)*distance+"px"
+);
+
+area.appendChild(p);
+
+setTimeout(()=>p.remove(),1500);
+
+}
+
+},burst*350);
+
+}
+
+}
+
+
+
+function updateCountdown(){
+
+const eventDate=new Date("August 29, 2026 17:00:00").getTime();
+
+const now=new Date().getTime();
+
+const diff=eventDate-now;
+
+if(diff<=0){
+
+document.getElementById("countdown").innerHTML=
+
+"🎉 Today is the Party!";
+
+return;
+
+}
+
+const days=Math.floor(diff/86400000);
+
+const hours=Math.floor((diff%86400000)/3600000);
+
+const minutes=Math.floor((diff%3600000)/60000);
+
+const seconds=Math.floor((diff%60000)/1000);
+
+document.getElementById("countdown").innerHTML=
+
+`⏳ ${days} Days ${hours} Hours ${minutes} Minutes ${seconds} Seconds`;
+
+}
+
+setInterval(updateCountdown,1000);
+
+updateCountdown();
+
+
+
+
+//=========================
+// PHOTO GALLERY
+//=========================
+
+const gallery = document.getElementById("photoGallery");
+const galleryImage = document.getElementById("galleryImage");
+const mainPhoto = document.getElementById("mainBabyPhoto");
+const closeGallery = document.getElementById("closeGallery");
+
+// Ensure mainPhoto has pointer-events enabled
+mainPhoto.style.pointerEvents = "auto";
+
+// Use event delegation - attach to window or document
+document.addEventListener("click", function(e){
+    
+    if(e.target === mainPhoto || e.target.closest("#mainBabyPhoto")){
+        e.stopPropagation();
+        gallery.style.display = "flex";
+        galleryImage.src = mainPhoto.src;
+    }
+    
+});
+
+// Close
+closeGallery.onclick = function () {
+    gallery.style.display = "none";
+};
+
+// Click outside
+gallery.onclick = function (e) {
+    if (e.target === gallery) {
+        gallery.style.display = "none";
+    }
+};
+
+// Thumbnail click
+document.querySelectorAll(".galleryThumbs img").forEach(function(img){
+    img.onclick = function(){
+        galleryImage.src = this.src;
+    };
+});
+
+// ESC key
+document.addEventListener("keydown", function(e){
+    if(e.key === "Escape"){
+        gallery.style.display = "none";
+    }
+});
+
+// Swipe down
+let startY = 0;
+gallery.addEventListener("touchstart", function(e){
+    startY = e.touches[0].clientY;
+});
+
+gallery.addEventListener("touchend", function(e){
+    let endY = e.changedTouches[0].clientY;
+    if(endY - startY > 100){
+        gallery.style.display = "none";
+    }
+});
+
+
+
+
+
+
+</script>
+
+
+</body>
+
+</html>
