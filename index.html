@@ -1932,6 +1932,169 @@ transform:translateY(0);
 }
 
 
+
+/* Wishlist popup styles (paste into <style>) */
+.wishlistButton .openWishlistBtn,
+.openWishlistBtn {
+  padding:10px 16px;
+  background:#ffd93c;
+  border:none;
+  border-radius:14px;
+  font-weight:700;
+  cursor:pointer;
+  font-size:16px;
+  box-shadow:0 6px 18px rgba(0,0,0,.12);
+  transition:transform .15s;
+}
+.openWishlistBtn:hover{ transform:scale(1.03); }
+
+.wishlistPopup{
+  position:fixed;
+  inset:0;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  background:rgba(0,0,0,.6);
+  z-index:1000000;
+  padding:20px;
+}
+
+.wishlistContent{
+  width:min(92vw,760px);
+  max-height:90vh;
+  overflow:auto;
+  background:linear-gradient(180deg,#fffdf8,#fff);
+  border-radius:16px;
+  padding:18px;
+  box-shadow:0 30px 80px rgba(0,0,0,.45);
+  position:relative;
+}
+
+/* close button */
+.closeWishlist{
+  position:absolute;
+  top:12px;
+  right:14px;
+  border:0;
+  background:transparent;
+  font-size:28px;
+  color:#444;
+  cursor:pointer;
+  line-height:1;
+}
+
+/* text message */
+.wishlistMessage{
+  margin:8px 0 18px;
+  color:#444;
+  font-size:16px;
+  line-height:1.5;
+}
+
+/* large preview area */
+.wishlistPreviewWrap{
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  padding:6px;
+  background:#fff;
+  border-radius:12px;
+  margin-bottom:12px;
+}
+.wishlistLarge{
+  max-width:100%;
+  max-height:50vh;
+  border-radius:10px;
+  box-shadow:0 10px 30px rgba(0,0,0,.12);
+}
+
+/* thumbnails grid */
+.wishlistGrid{
+  display:flex;
+  gap:10px;
+  flex-wrap:wrap;
+  justify-content:center;
+}
+.wishlistGrid img{
+  width:110px;
+  height:110px;
+  object-fit:cover;
+  border-radius:10px;
+  cursor:pointer;
+  border:3px solid rgba(255,255,255,.85);
+  box-shadow:0 8px 20px rgba(0,0,0,.08);
+  transition:transform .18s, box-shadow .18s;
+}
+.wishlistGrid img:hover{ transform:scale(1.05); box-shadow:0 12px 28px rgba(0,0,0,.14); }
+
+/* responsive adjustments */
+@media (max-width:768px){
+  .wishlistGrid img{ width:80px;height:80px; }
+  .wishlistLarge{ max-height:40vh; }
+  .wishlistContent{ padding:12px; }
+}
+
+
+
+/* Action row: keep both buttons on one line on desktop, wrap on very small screens */
+.actionRow{
+  display:flex;
+  gap:12px;
+  align-items:center;
+  justify-content:center;
+  margin-top:12px;
+  flex-wrap:nowrap; /* keep them inline on most screens */
+}
+
+/* Ensure the map and wishlist containers don't add extra vertical spacing */
+.mapButton,
+.wishlistButton{
+  margin:0;
+  display:inline-flex;
+  align-items:center;
+}
+
+/* Style the clickable elements to be inline-flex and centered */
+.mapButton a,
+.openWishlistBtn{
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  gap:8px;
+  padding:8px 14px;
+  font-size:14px;
+  border-radius:25px;
+  text-decoration:none;
+}
+
+/* Map link visual (keeps your red button look) */
+.mapButton a{
+  background:#e60012;
+  color:#fff;
+  font-weight:700;
+  transition:transform .12s, background .12s;
+}
+.mapButton a:hover{ transform:scale(1.03); background:#ff2f2f; }
+
+/* Wishlist button visual */
+.openWishlistBtn{
+  background:#ffd93c;
+  color:#000;
+  border:0;
+  font-weight:700;
+  cursor:pointer;
+  transition:transform .12s, background .12s;
+}
+.openWishlistBtn:hover{ transform:scale(1.03); }
+
+/* If screen is very narrow (portrait phones), allow wrapping so it doesn't overflow */
+@media (max-width:420px){
+  .actionRow{ flex-wrap:wrap; gap:8px; }
+  .mapButton a, .openWishlistBtn{ padding:8px 12px; font-size:13px; }
+}
+
+
+
 </style>
 
 </head>
@@ -2158,12 +2321,19 @@ surprises and lots of fun!
     </div>
 
     <!-- ADD THIS HERE -->
-<div class="mapButton">
-    <a href="https://www.google.com/maps/place/Jollibee+Lucban+Highway/@14.0970724,121.5759147,17z/data=!3m1!4b1!4m14!1m7!3m6!1s0x33bd53f5f289a0e5:0xc8ce745329f781b5!2sJollibee!8m2!3d14.114024!4d121.5553069!16s%2Fg%2F11f_h_vhz5!3m5!1s0x33bd53003cfcab7b:0xc82ef1521451eb00!8m2!3d14.0970724!4d121.5784896!16s%2Fg%2F11yy11dnqh?entry=ttu&g_ep=EgoyMDI2MDcxNS4wIKXMDSoASAFQAw%3D%3D"
-       target="_blank">
-        📍 Open in Google Maps
+<div class="actionRow">
+  <div class="mapButton">
+    <a href="https://www.google.com/maps/place/Jollibee+Lucban+Highway/@14.0970724,121.5759147,17z/..."
+       target="_blank" rel="noopener noreferrer">
+      📍 Open in Google Maps
     </a>
+  </div>
+
+  <div class="wishlistButton">
+    <button id="openWishlistBtn" class="openWishlistBtn" type="button">🎁 View Gift Wishlist</button>
+  </div>
 </div>
+
 
 </div>
 
@@ -2214,6 +2384,50 @@ surprises and lots of fun!
 <script>
 
 
+// Wishlist popup behavior — wait until DOM is ready
+document.addEventListener('DOMContentLoaded', function () {
+  const openBtn = document.getElementById('openWishlistBtn');
+  const popup = document.getElementById('wishlistPopup');
+  const closeBtn = document.getElementById('closeWishlist');
+  const large = document.getElementById('wishlistLarge');
+  const thumbs = document.querySelectorAll('.wishlistGrid img');
+
+  if (!openBtn || !popup) {
+    // elements not found — nothing to do
+    return;
+  }
+
+  openBtn.addEventListener('click', () => {
+    popup.style.display = 'flex';
+    if (thumbs && thumbs.length > 0) large.src = thumbs[0].src;
+    if (closeBtn) closeBtn.focus();
+  });
+
+  // thumbnail click -> set preview
+  thumbs.forEach(img => {
+    img.addEventListener('click', () => {
+      large.src = img.src;
+    });
+  });
+
+  // close handlers
+  function closePopup() {
+    popup.style.display = 'none';
+  }
+  if (closeBtn) closeBtn.addEventListener('click', closePopup);
+
+  // click outside to close
+  popup.addEventListener('click', (e) => {
+    if (e.target === popup) closePopup();
+  });
+
+  // Escape key closes
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && popup.style.display === 'flex') {
+      closePopup();
+    }
+  });
+});
 
 window.addEventListener("load", () => {
 
@@ -2555,6 +2769,35 @@ gallery.addEventListener("touchend", function(e){
 
 
 </script>
+
+
+
+
+<div id="wishlistPopup" class="wishlistPopup" style="display:none;">
+  <div class="wishlistContent">
+    <button id="closeWishlist" class="closeWishlist" aria-label="Close wishlist">&times;</button>
+
+    <h3>Gift Wishlist</h3>
+
+    <p class="wishlistMessage">
+      We are so grateful for your love and support! Jhea is already blessed with plenty of toys, so we request that any gifts be limited to daily essentials. You can choose below. Thank you for helping us stock up! ♥︎
+    </p>
+
+    <!-- Large preview -->
+    <div class="wishlistPreviewWrap">
+      <img id="wishlistLarge" class="wishlistLarge" src="https://raw.githubusercontent.com/jeromedulin024-blip/Invitation/main/Cleanser.jpg" alt="Wishlist item preview">
+    </div>
+
+    <!-- Grid of thumbnails -->
+    <div class="wishlistGrid">
+      <img src="https://raw.githubusercontent.com/jeromedulin024-blip/Invitation/main/Cleanser.jpg" alt="Cleanser" data-name="Cleanser">
+      <img src="https://raw.githubusercontent.com/jeromedulin024-blip/Invitation/main/Shampoo.jpg" alt="Shampoo" data-name="Shampoo">
+      <img src="https://raw.githubusercontent.com/jeromedulin024-blip/Invitation/main/detergent.jpg" alt="Detergent" data-name="Detergent">
+      <img src="https://raw.githubusercontent.com/jeromedulin024-blip/Invitation/main/Pampers.jpg" alt="Pampers" data-name="Pampers">
+      <img src="https://raw.githubusercontent.com/jeromedulin024-blip/Invitation/main/Wipes.jpg" alt="Wipes" data-name="Wipes">
+    </div>
+  </div>
+</div>
 
 
 </body>
